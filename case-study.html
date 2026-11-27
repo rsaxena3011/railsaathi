@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RailSaathi — Case Study (Pixelcraft 2026, DS-01)</title>
+<meta name="description" content="One-page case study for RailSaathi, a confidence-first train booking concept for first-time users. Pixelcraft 2026, brief DS-01.">
+<style>
+  :root{--green:#143D36;--paper:#F8F7F2;--pale:#DCECE4;--amber:#D99425;--red:#A32D35;--ink:#1B2422;--muted:#54655F;--line:#C9D4CC;--white:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;font-size:1.05rem;line-height:1.55}
+  .wrap{max-width:46rem;margin:0 auto;padding:0 1rem 3rem}
+  header{background:var(--green);color:#fff;padding:1.25rem 1rem}
+  .inner{max-width:46rem;margin:0 auto}
+  h1{font-size:1.7rem;line-height:1.2;margin:.2rem 0}
+  .kicker{font-weight:700;color:#CFE3D8;margin:0}
+  .badge{display:inline-block;background:var(--amber);color:#231A04;font-weight:700;font-size:.9rem;border-radius:999px;padding:.3rem .8rem;margin-top:.6rem}
+  h2{color:var(--green);font-size:1.25rem;margin:1.75rem 0 .4rem}
+  p,li{margin:.45rem 0}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.25rem 1.4rem;margin-top:1.25rem;box-shadow:0 2px 10px rgba(20,61,54,.08)}
+  .callout{background:var(--pale);border:2px solid var(--green);border-radius:12px;padding:1rem 1.2rem;margin-top:1rem}
+  .warn{background:#FBF3DF;border:2px solid var(--amber);border-radius:12px;padding:1rem 1.2rem;margin-top:1rem}
+  .steps{list-style:none;padding:0;margin:.5rem 0}
+  .steps li{padding:.4rem 0 .4rem 1.9rem;position:relative}
+  .steps li::before{content:"";position:absolute;left:.35rem;top:.85rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--green)}
+  a{color:var(--green)}
+  footer{color:var(--muted);font-size:.92rem;margin-top:2rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.7rem 1.4rem;border-radius:999px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;margin-top:1rem}
+  @media print{body{background:#fff}.btn{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <p class="kicker">Pixelcraft 2026 · Brief DS-01 · Train tickets for first-time users</p>
+    <h1>RailSaathi: know what you&rsquo;re booking. Know what happens next.</h1>
+    <span class="badge">One-page case study · Concept prototype</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>The problem</h2>
+    <p>Booking a train ticket asks a first-time user to interpret unfamiliar reservation terminology, compare classes, and navigate authentication and payment — all before they know what any of it means for their journey. A status like <strong>RAC 64</strong> or <strong>Waitlist</strong> is shown as a code, not as a consequence. And when a verification step is interrupted, the user is left guessing: did the booking go through, was money taken, must everything start again?</p>
+    <p>The design question was not &ldquo;how do we make booking faster&rdquo;, but &ldquo;how do we make a first-time traveller confident about what they just chose?&rdquo;</p>
+  </div>
+
+  <div class="card">
+    <h2>Who it&rsquo;s for</h2>
+    <ul>
+      <li>First-time railway passengers booking a train ticket on their own.</li>
+      <li>People with limited experience of digital booking, who benefit from plain language instead of railway jargon.</li>
+      <li>Hindi-preferring passengers — the prototype ships with a full English/Hindi toggle.</li>
+      <li>People who benefit from larger text, clear status, and reduced cognitive load.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>How we got here — one real attempt, honestly framed</h2>
+    <p><strong>Observation (26 Nov 2026).</strong> The designer attempted to book train 05591, Patliputra → Mumbai LTT. The only Sleeper option showed RAC 64, and the booking could not be completed twice after the Google 2-Step verification interaction.</p>
+    <p><strong>Hypothesis.</strong> A first-time traveller in that position needs two things: a plain-language explanation of the status <em>before</em> paying, and a way back into the flow after an interrupted verification — without re-entering everything.</p>
+    <p><strong>Design response.</strong> Explain RAC before payment; repeat the status in the review summary and on the ticket; keep the whole journey intact after a simulated verification failure; and make the distinction visible that booking success is not seat confirmation.</p>
+    <div class="warn"><strong>Limitation, stated plainly:</strong> this is one firsthand experience, not a usability study. It does not establish the cause of the verification failure, and it does not prove the design works. No interviews, personas from survey data, success percentages, or usability test results are claimed — because none were run. A 10-minute live test with one person unfamiliar with railway booking is the next step, not a completed one.</div>
+  </div>
+
+  <div class="card">
+    <h2>Key decisions</h2>
+    <ol class="steps">
+      <li><strong>Explain before asking users to decide.</strong> Every status badge carries its consequence in plain language — RAC 64 means &ldquo;you can travel, but a full sleeping berth is not guaranteed&rdquo; — with a &ldquo;What does this mean?&rdquo; explainer beside it. No invented confirmation probabilities anywhere.</li>
+      <li><strong>Preserve progress during interruptions.</strong> The verification-failure screen shows exactly what is saved and what is not, states that no payment was taken, and offers resume without re-entry. Availability is re-checked before payment on resume.</li>
+      <li><strong>Separate booking success from seat confirmation.</strong> A waitlist selection carries its label through payment and onto the ticket — it is never quietly turned into a confirmed seat. The ticket itself says what happens next: save it, check the final status before travelling, carry ID.</li>
+      <li><strong>Accessibility as foundation, not a layer.</strong> 16px+ body text, WCAG AA contrast, status by icon + text + colour together, 48px touch targets, a keyboard-complete journey with visible focus and focus moved to each new screen heading, aria-live status updates, and a layout that holds at 200% text zoom and 320px width.</li>
+      <li><strong>One journey, end to end.</strong> The research story and the prototype are the same journey — Patliputra → Mumbai LTT, train 05591 — so the entry can be judged as a whole, not as disconnected screens.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>What the prototype shows</h2>
+    <p>Five screens in a single self-contained page: <strong>Search</strong> (full station names first, codes secondary; Tatkal introduced by purpose), <strong>Choose</strong> (one train, three classes, Tatkal toggle that changes availability and fare), <strong>Review &amp; pay</strong> (order summary under the heading &ldquo;Know before you pay&rdquo;, simulated payment, simulated verification), <strong>Verification interruption &amp; recovery</strong> (the hero screen — saved state, resume path), and <strong>Ticket</strong> (sample ticket, print-ready, with &ldquo;what happens next&rdquo;).</p>
+    <p>A discreet scenarios panel lets a judge trigger each state instantly — Confirmed, RAC 64, Waitlisted, Tatkal available/unavailable, verification failure — and reset the demo.</p>
+    <div class="callout"><strong>Prototype note:</strong> all availability, fares, transactions and tickets are simulated demo data. RailSaathi is an independent design concept, not an official railway booking service, and no real booking is made and no real payment is taken.</div>
+    <p><a class="btn" href="./index.html">Open the live prototype →</a></p>
+  </div>
+
+  <div class="card">
+    <h2>AI disclosure</h2>
+    <p>AI tools were used in brainstorming (Notion AI and ChatGPT) and in building this prototype (Muse). The concept, the research story, and the final decisions are the designer&rsquo;s own. No real user testing has been run yet.</p>
+  </div>
+
+  <footer>
+    <p>RailSaathi — Ratnesh Saxena, solo entry, Pixelcraft 2026, brief DS-01. Prototype and case study built 27 Nov 2026.</p>
+  </footer>
+</div>
+</body>
+</html>
